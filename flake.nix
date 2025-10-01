@@ -49,19 +49,6 @@
         pkgs-cross = import nixpkgs-patched {
           overlays = [
             (import ./packages/overlay.nix)
-            (final: prev: {
-              grub2 = prev.grub2.overrideAttrs (old: {
-                patches = (old.patches or [ ]) ++ [
-                  # Limit grub to 4GB RAM, needed to boot T14s 64GB variant
-                  (final.fetchpatch {
-                    url = "https://lore.kernel.org/grub-devel/20250407183002.601690-1-tobias.heider@canonical.com/raw";
-                    # See: https://github.com/NixOS/nixpkgs/issues/400905
-                    decode = "(grep '^[a-zA-Z0-9+/=]\\+$' | base64 -d)";
-                    hash = "sha256-BMGek9GNiRpSNpP1o06pprPoIVW+ZNZwVYjW4egp4Ig=";
-                  })
-                ];
-              });
-            })
           ];
           localSystem.system = buildSystem;
           crossSystem.system = "aarch64-linux";
@@ -103,7 +90,7 @@
               ./modules/common.nix
               {
                 nixpkgs.pkgs = pkgs-cross;
-                hardware.lenovo-yoga-slim7x.enable = true;
+                hardware.asus-vivobook-s15.enable = true;
               }
               (
                 { lib, pkgs, ... }:
@@ -125,7 +112,7 @@
               ./modules/common.nix
               {
                 nixpkgs.pkgs = pkgs-cross;
-                hardware.lenovo-yoga-slim7x.enable = true;
+                hardware.asus-vivobook-s15.enable = true;
               }
             ];
           };

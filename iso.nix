@@ -19,6 +19,16 @@
   # For some reason the adsp booting up messes with USB boot, so disable it.
   boot.blacklistedKernelModules = [ "qcom_q6v5_pas" ];
 
+  # FIXME: unused, avoid md_mod module in kernel
+  #boot.swraid.enable = lib.mkForce false;
+  # FIXME: without below stage 1 init will fail since it's not included anywhere else..
+  #boot.initrd = {
+  #  availableKernelModules = [
+  #    "dm-mod"
+  #  ];
+  #};
+
+
   # Add this repo to the flake registry.
   nix.registry.x1e-nixos-config = {
     from = {
