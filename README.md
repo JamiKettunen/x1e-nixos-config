@@ -11,6 +11,7 @@ Note that I only have the Lenovo Yoga Slim 7x, so the repo will be focused aroun
 
 ## Feature Matrix
 
+<!-- TODO: add vivobook-s15 to table.. -->
 |                         | Lenovo Yoga Slim 7x  |                         Lenovo ThinkPad T14s Gen 6                         | Notes                                                                            |
 | ----------------------- | :------------------: | :------------------------------------------------------------------------: | -------------------------------------------------------------------------------- |
 | Identifier              | `lenovo-yoga-slim7x` |                           `lenovo-thinkpad-t14s`                           |                                                                                  |

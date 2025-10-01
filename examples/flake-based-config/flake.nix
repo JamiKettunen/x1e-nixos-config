@@ -20,7 +20,7 @@
           x1e-nixos-config.nixosModules.x1e
           {
             networking.hostName = "system";
-            hardware.lenovo-yoga-slim7x.enable = true;
+            hardware.asus-vivobook-s15.enable = true;
 
             nixpkgs.hostPlatform.system = "aarch64-linux";
 

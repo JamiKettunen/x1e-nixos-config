@@ -39,6 +39,12 @@ linuxPackagesFor (buildLinux {
     hash = "sha256-4PhRmiMcHOGOBlL+xW2lNkmSe3vgMr/+tcV8BSSzFKM=";
   };
   version = "6.17.0";
+  #defconfig = "johan_defconfig";
+
+  # Avoid 20+ minute builds (just 3m without) by not compiling in random stuff outside what specified above
+  # FIXME: stuck in stage 1 initramfs of liveiso at least
+  #autoModules = false;
+  #enableCommonConfig = false;
 
   kernelPatches = [
     {
@@ -149,5 +155,51 @@ linuxPackagesFor (buildLinux {
     WLAN_VENDOR_QUANTENNA = no;
     SND_DRIVERS = no;
     SND_PCI = no;
+
+    # JAMI: OWN EXTRAS FROM CHIMERA
+    # TODO: clang thinlto, efi zstd zboot, ..
+    EC_QCOM_X1E_IT8987 = module;
+    MODULE_COMPRESS = yes;
+    MODULE_COMPRESS_ZSTD = yes;
+    SECURITY_YAMA = yes;
+    USB_ANNOUNCE_NEW_DEVICES = yes;
+    USB_USBNET = module;
+    USB_NET_RNDIS_HOST = module;
+    HIDRAW = yes;
+    INPUT_UINPUT = module;
+    HID_NINTENDO = module;
+    NINTENDO_FF = yes;
+    EXFAT_FS = module;
+    USB_ACM = module;
+    USB_NET_CDC_EEM = module;
+    USB_NET_HUAWEI_CDC_NCM = module;
+    USB_NET_CDC_MBIM = module;
+    PHONET = module;
+    USB_CDC_PHONET = module;
+    USB_CDC_COMPOSITE = module;
+    USB_CONFIGFS_ACM = yes;
+    USB_G_ACM_MS = module;
+    USB_G_NCM = module;
+    NTSYNC = module;
+    # FIXME: make "nix build" happy.. (due to iso-image.nix)
+    #ISO9660_FS = module;
+    #SQUASHFS = module;
+    #ISO9660_FS = yes;
+    #SQUASHFS = yes;
+    #SQUASHFS_FILE_DIRECT = yes;
+    #SQUASHFS_DECOMP_MULTI_PERCPU = yes;
+    #SQUASHFS_LZ4 = yes;
+    #SQUASHFS_LZO = yes;
+    #SQUASHFS_XZ = yes;
+    #SQUASHFS_ZSTD = yes;
+    #USB_UAS = module;
+    #BLK_DEV_MD = module;
+    #MD_RAID0 = module;
+    # TODO: presume below needed?
+    #MD_RAID1 = module;
+    #MD_RAID10 = module;
+    #MD_RAID456 = module;
+    # FIXME: stage1 fails for non-sensical reasons without some built-ins, using the interactive shell to mount nix-store.squashfs works...
+    #BLK_DEV_DM = yes;
   };
 })
