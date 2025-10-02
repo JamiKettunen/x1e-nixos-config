@@ -20,11 +20,11 @@
 
   fileSystems = {
     "/" = {
-      device = "/dev/disk/by-label/root";
+      device = "/dev/disk/by-label/NixOS";
       fsType = "ext4";
     };
     "/boot" = {
-      device = "/dev/disk/by-label/SYSTEM_DRV";
+      device = "/dev/disk/by-label/SYSTEM";
       fsType = "vfat";
     };
   };
