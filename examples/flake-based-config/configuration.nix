@@ -13,7 +13,7 @@
     enable = true;
 
     # This is not secure, but it makes diagnosing errors easier.
-    emergencyAccess = true;
+    #emergencyAccess = true;
   };
 
   hardware.enableRedistributableFirmware = true;
@@ -45,9 +45,26 @@
 
   security.sudo.wheelNeedsPassword = false;
 
+  services = {
+    desktopManager.plasma6.enable = true;
+    displayManager.sddm.enable = true;
+    displayManager.sddm.wayland.enable = true;
+  };
+
   environment.systemPackages = with pkgs; [
     neovim
     git
+    # KDE
+    kdePackages.sddm-kcm
+    kdiff3
+  ];
+
+  environment.plasma6.excludePackages = with pkgs; [
+    kdePackages.elisa
+    kdePackages.kmahjongg
+    kdePackages.kmines
+    kdePackages.kpat
+    kdePackages.ksudoku
   ];
 
   networking.networkmanager = {
@@ -57,6 +74,6 @@
 
   hardware.bluetooth.enable = true;
 
-  programs.sway.enable = true;
+  #programs.sway.enable = true;
   programs.firefox.enable = true;
 }
